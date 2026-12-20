@@ -110,55 +110,59 @@ code {
   background: var(--code-bg);
 }
 
-/* Professional profile image */
+:root {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #ffffff;
+  background: #090812;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 
-.hero-image-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  width: 100%;
+  --text: rgba(255, 255, 255, 0.78);
+  --text-h: #ffffff;
+  --bg: transparent;
+  --border: rgba(255, 255, 255, 0.14);
+  --accent: #c084fc;
+  --accent-bg: rgba(192, 132, 252, 0.15);
+  --accent-border: rgba(192, 132, 252, 0.5);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
-.hero-image-border {
-  width: 340px;
-  height: 400px;
-  padding: 7px;
-  border: 1px solid var(--accent);
-  border-radius: 24px;
-  background: var(--surface);
-  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
-  overflow: hidden;
+* {
+  box-sizing: border-box;
 }
 
-.hero-profile-image {
+html {
+  scroll-behavior: smooth;
+  background: #090812;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: transparent;
+}
+
+#root {
   width: 100%;
-  height: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  border: none;
   display: block;
-  object-fit: cover;
-  object-position: center 35%;
-  border-radius: 18px;
+  background: transparent;
 }
 
-.hero-image-caption {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--muted);
-  font-size: 13px;
+h1, h2, h3, h4, p {
+  color: inherit;
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-  background: #35b98a;
-  border-radius: 50%;
+a {
+  color: inherit;
 }
 
-@media (max-width: 768px) {
-  .hero-image-border {
-    width: 260px;
-    height: 310px;
-  }
-}
