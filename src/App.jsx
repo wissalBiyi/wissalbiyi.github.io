@@ -1,955 +1,1192 @@
 
-import './App.css'
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  FileText,
+  GraduationCap,
+  Code2,
+  Video,
+  Globe,
+  UserRound,
+  Award,
+  Mail,
+  Menu,
+  X,
+   Phone,
+} from "lucide-react";
+import "./App.css";
+
+/* =========================================
+   HYPERDOC NAVIGATION CARDS
+========================================= */
+
+const sections = [
+  {
+    number: "01",
+    title: "Job Announcement",
+    description: "Discover the MAROCLEAR job opportunity.",
+    icon: BriefcaseBusiness,
+    link: "/job-announcement.pdf",
+    external: true,
+  },
+  {
+    number: "02",
+    title: "My Job Application",
+    description: "Explore my resume and customized cover letter.",
+    icon: FileText,
+    link: "#job-application",
+  },
+  {
+    number: "03",
+    title: "Digital Portfolio",
+    description: "Explore my projects and technical skills.",
+    icon: Globe,
+    link: "https://wissalbiyi.github.io/",
+    external: true,
+  },
+  {
+    number: "04",
+    title: "Academic Journey",
+    description: "Discover my education and experience.",
+    icon: GraduationCap,
+    link: "#journey",
+  },
+  {
+    number: "05",
+    title: "Projects",
+    description: "Explore my work in Data Engineering and AI.",
+    icon: Code2,
+    link: "#projects",
+  },
+  {
+    number: "06",
+    title: "Certifications",
+    description: "Explore my professional certifications.",
+    icon: Award,
+    link: "#certifications",
+  },
+  {
+    number: "07",
+    title: "Video Presentations",
+    description: "Watch my three professional videos.",
+    icon: Video,
+    link: "#videos",
+  },
+  {
+  number: "08",
+  title: "Leadership & Community Engagement",
+  description:
+    "Discover my leadership roles, community involvement and humanitarian initiatives.",
+  icon: Globe,
+  link: "/Leadership_Community_Engagement.pdf",
+  external: true,
+},
+];
+
+/* =========================================
+   MAIN COMPONENT
+========================================= */
+
+/* =========================================
+   VIDEO PRESENTATIONS
+========================================= */
+
+
+const videos = [
+  {
+    number: "01",
+    title: "My Video Resume",
+    description:
+      "Get to know my academic background, skills and professional ambitions.",
+    src: "/video-resume.mp4",
+    category: "Professional Profile",
+  },
+  {
+    number: "02",
+    title: "My Project Pitch",
+    description:
+      "Discover my technical projects, experiences and the solutions I have developed.",
+    src: "/project-pitch.mp4",
+    category: "Projects & Innovation",
+  },
+ {
+  number: "03",
+  title: "Hyperdoc Presentation",
+  description:
+    "Explore my digital portfolio, my journey and my professional objectives.",
+  src: "/hyperdoc-presentation.mp4",
+  category: "Digital Portfolio",
+},
+];
+
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <div className="portfolio">
+    <div className="website">
+      <div className="site-background" />
+<div className="site-overlay" />
 
-      {/* ================= NAVIGATION ================= */}
+      {/* NAVIGATION */}
+
       <nav className="navbar">
-        <a href="#home" className="logo">WB.</a>
-
-        <div className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#education">Education</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#certifications">Certifications</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
-
-        <a href="#contact" className="nav-button">
-          Let's talk
+        <a href="#home" className="logo" aria-label="Wissal Biyi home">
+          WB<span>.</span>
         </a>
+
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+
+        <div className={`nav-links ${menuOpen ? "active" : ""}`}>
+          {[
+            ["Home", "#home"],
+            ["About", "#about"],
+            ["Application", "#job-application"],
+            ["Journey", "#journey"],
+            ["Projects", "#projects"],
+            ["Contact", "#contact"],
+          ].map(([label, link]) => (
+            <a
+              href={link}
+              key={label}
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
       </nav>
 
-      {/* ================= HERO SECTION ================= */}
-      <section className="hero hero-centered" id="home">
-        <div className="hero-content">
-
-          <div className="hero-avatar">
-            <img src="/images/profile.png" alt="Wissal Biyi" />
-          </div>
-
-          <p className="hero-availability">
-            <span className="status-dot"></span>
-            Available for PFE · February 2027
-          </p>
-
-          <h1>WISSAL BIYI</h1>
-
-          <h2>
-            Big Data & Cloud Computing Engineering Student
-          </h2>
-
-          <p className="description">
-            I'm a third-year engineering student specializing in Big Data
-            and Cloud Computing at ENSET Mohammedia. Passionate about
-            Data Engineering, Artificial Intelligence and Cloud technologies,
-            I enjoy building intelligent solutions, designing data pipelines
-            and transforming data into meaningful insights.
-          </p>
-
-          <div className="hero-contact-info">
-            <a href="mailto:biyiwissal@gmail.com">
-              <span>✉</span>
-              biyiwissal@gmail.com
-            </a>
-
-            <span>
-              <span>⌖</span>
-              Mohammedia, Morocco
-            </span>
-          </div>
-
-          <div className="hero-socials">
-            <a
-              href="https://github.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-            >
-              <i className="fab fa-github"></i>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-            >
-              <i className="fab fa-linkedin"></i>
-            </a>
-          </div>
-
-          <div className="hero-buttons">
-            <a href="#about" className="primary-button">
-              Learn More About Me
-            </a>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ================= ABOUT SECTION ================= */}
-      <section className="section about-section" id="about">
-
-        <div className="about-heading">
-          <h2>About Me</h2>
-          <span className="heading-underline"></span>
-        </div>
-
-        <div className="about-container">
-
-          <div className="about-description">
-
-            <p>
-              I'm a third-year engineering student in Big Data and
-              Cloud Computing at ENSET Mohammedia. I'm passionate
-              about Data Engineering, Artificial Intelligence and
-              Cloud technologies. I enjoy designing data pipelines,
-              developing intelligent applications and transforming
-              data into meaningful insights.
-            </p>
-
-            <p>
-              My engineering journey has allowed me to build a strong
-              technical foundation in programming, Big Data technologies,
-              Machine Learning and Cloud Computing. I'm particularly
-              interested in developing efficient, scalable and
-              data-driven solutions to solve real-world problems.
-            </p>
-
-            <p>
-              Beyond technical development, I enjoy exploring innovative
-              technologies, working on challenging projects and
-              continuously improving my skills. I believe that curiosity,
-              creativity and continuous learning are essential to
-              becoming a better engineer.
-            </p>
-
-            <div className="about-highlights">
-              <span>Data Enthusiast</span>
-              <span>Problem Solver</span>
-              <span>Continuous Learner</span>
-            </div>
-
-          </div>
-
-          <div className="quick-facts">
-
-            <h3>Quick Facts</h3>
-
-            <div className="quick-fact-item">
-              <span>Location</span>
-              <strong>Mohammedia, Morocco</strong>
-            </div>
-
-            <div className="quick-fact-item">
-              <span>Current Role</span>
-              <strong>Big Data & Cloud Computing Engineering Student</strong>
-            </div>
-
-            <div className="quick-fact-item">
-              <span>University</span>
-              <strong>ENSET Mohammedia</strong>
-            </div>
-
-            <div className="quick-fact-item">
-              <span>Email</span>
-              <a href="mailto:biyiwissal@gmail.com">
-                biyiwissal@gmail.com
-              </a>
-            </div>
-
-            <div className="quick-fact-item">
-              <span>Availability</span>
-              <strong>PFE · February 2027</strong>
-            </div>
-
-         <a
-  href="/Resume_BIYI_WISSAL.pdf"
-  download="Resume_BIYI_WISSAL.pdf"
-  className="about-download-button"
->
-  Download Resume ↓
-</a>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= EDUCATION SECTION ================= */}
-      <section className="section education-section" id="education">
-
-        <div className="about-heading">
-          <h2>Education</h2>
-          <span className="heading-underline"></span>
-        </div>
-
-        <p className="section-description education-intro">
-          My academic journey and educational background
-          in Mathematics, Computer Science, Big Data and Cloud Computing.
-        </p>
-
-        <div className="education-timeline">
-
-          {/* Education 1 */}
-          <article className="education-timeline-item">
-            <div className="education-timeline-card">
-
-              <div className="education-card-header">
-                <h3>
-                  <span className="education-logo">
-                    <img
-                      src="/images/enset logo.png"
-                      alt="Logo ENSET Mohammedia"
-                    />
-                  </span>
-                  ENSET Mohammedia
-                </h3>
-
-                <span className="education-date">
-                  2024 – 2027
-                </span>
-              </div>
-
-              <h4>
-                Engineering Degree in Big Data and Cloud Computing
-              </h4>
-
-              <p className="education-location">
-                Mohammedia, Morocco
-              </p>
-
-              <p>
-                Specialized engineering program focused on Data Engineering,
-                Big Data technologies, distributed systems, Cloud Computing
-                and Artificial Intelligence.
-              </p>
-
-            </div>
-          </article>
-
-          {/* Education 2 */}
-          <article className="education-timeline-item">
-            <div className="education-timeline-card">
-
-              <div className="education-card-header">
-                <h3>
-                  <span className="education-logo">
-                    <img
-                      src="/images/ibn ghazi.jpg"
-                      alt="Logo Ibn Ghazi"
-                    />
-                  </span>
-                  Ibn Ghazi – Meknès
-                </h3>
-
-                <span className="education-date">
-                  2021 – 2024
-                </span>
-              </div>
-
-              <h4>
-                Preparatory Classes for Engineering Schools (CPGE)
-              </h4>
-
-              <p className="education-location">
-                Meknes, Morocco
-              </p>
-
-              <p>
-                Intensive academic preparation in Mathematics and Physics,
-                developing analytical thinking, scientific reasoning
-                and problem-solving skills.
-              </p>
-
-            </div>
-          </article>
-
-          {/* Education 3 */}
-          <article className="education-timeline-item">
-            <div className="education-timeline-card">
-
-              <div className="education-card-header">
-                <h3>
-                  Lycée Maarakat Boudnib
-                </h3>
-
-                <span className="education-date">
-                  2021
-                </span>
-              </div>
-
-              <h4>
-                Baccalaureate in Mathematical Sciences A
-              </h4>
-
-              <p className="education-location">
-                Boudnib, Morocco
-              </p>
-
-              <p>
-                Scientific high school education with a focus on
-                Mathematics, Physics and analytical reasoning.
-              </p>
-
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      {/* ================= PROFESSIONAL EXPERIENCE ================= */}
-      <section className="section" id="experience">
-
-        <p className="section-label">
-          03 — PROFESSIONAL EXPERIENCE
-        </p>
-
-        <h2>Where I've gained experience.</h2>
-
-        <p className="section-description">
-          Professional internships where I applied Data Engineering,
-          Artificial Intelligence and software development to real-world challenges.
-        </p>
-
-        <div className="experience-list">
-
-          {/* Experience 1 */}
-          <article className="experience-card">
-
-            <div className="experience-header">
-              <div>
-
-                <span className="experience-date">
-                  JULY — SEPTEMBER 2026
-                </span>
-
-                <h3>AI & Data Engineering Intern</h3>
-
-                <p className="experience-company">
-                  Global Sanad Solution · Rabat, Morocco
-                </p>
-
-              </div>
-
-              <span className="experience-type">
-                Internship
-              </span>
-            </div>
-
-            <p>
-              Contributed to the development of MRE AI, an intelligent
-              conversational assistant designed to help users find relevant
-              information about real estate and taxation.
-            </p>
-
-            <h4 className="experience-project-title">
-              MRE AI — Real Estate & Taxation Assistant
-            </h4>
-
-            <ul className="experience-details">
-              <li>
-                Designed a Retrieval-Augmented Generation (RAG) workflow
-                to retrieve relevant information from a specialized document
-                knowledge base.
-              </li>
-
-              <li>
-                Worked on document retrieval and semantic search using
-                vector embeddings and ChromaDB.
-              </li>
-
-              <li>
-                Contributed to the backend API implementation with FastAPI
-                and the integration of language models through LangChain
-                and OpenRouter.
-              </li>
-
-              <li>
-                Used the bge-m3 embedding model to support semantic
-                document retrieval.
-              </li>
-            </ul>
-
-            <div className="project-tags">
-              <span>Python</span>
-              <span>FastAPI</span>
-              <span>RAG</span>
-              <span>LangChain</span>
-              <span>ChromaDB</span>
-              <span>bge-m3</span>
-              <span>LLM</span>
-              <span>OpenRouter</span>
-            </div>
-
-          </article>
-
-          {/* Experience 2 */}
-          <article className="experience-card">
-
-            <div className="experience-header">
-              <div>
-
-                <span className="experience-date">
-                  JULY — AUGUST 2025
-                </span>
-
-                <h3>IT & Artificial Intelligence Intern</h3>
-
-                <p className="experience-company">
-                  ORMVA Tafilalet · Errachidia, Morocco
-                </p>
-
-              </div>
-
-              <span className="experience-type">
-                Internship
-              </span>
-            </div>
-
-            <p>
-              Worked on digital solutions combining artificial intelligence
-              and web development to address agricultural needs.
-            </p>
-
-            <h4 className="experience-project-title">
-              AgriBot — Apple Disease Detection
-            </h4>
-
-            <ul className="experience-details">
-              <li>
-                Contributed to the development of an image-based application
-                for detecting apple diseases using Convolutional Neural Networks.
-              </li>
-
-              <li>
-                Explored image classification with deep learning techniques
-                to support the identification of plant diseases.
-              </li>
-
-              <li>
-                Developed a web interface with Flask to make the application
-                accessible to users.
-              </li>
-            </ul>
-
-            <h4 className="experience-project-title">
-              Irrigation Management Application
-            </h4>
-
-            <ul className="experience-details">
-              <li>
-                Developed a Flask-based application dedicated to irrigation
-                management.
-              </li>
-
-              <li>
-                Worked on a simple digital interface to support the
-                management of irrigation-related information.
-              </li>
-            </ul>
-
-            <div className="project-tags">
-              <span>Python</span>
-              <span>CNN</span>
-              <span>Deep Learning</span>
-              <span>Image Classification</span>
-              <span>Flask</span>
-            </div>
-
-          </article>
-
-        </div>
-      </section>
-
-      {/* ================= SKILLS SECTION ================= */}
-      <section className="section skills" id="skills">
-
-        <p className="section-label">
-          04 — TECHNICAL EXPERTISE
-        </p>
-
-        <h2>Skills & Technologies.</h2>
-
-        <p className="section-description">
-          Technologies, tools and frameworks I use to build data-driven
-          applications and intelligent solutions.
-        </p>
-
-        <div className="skills-grid">
-
-          <article className="skill-card">
-            <h3>Programming Languages</h3>
-            <ul>
-              <li>Python</li>
-              <li>SQL</li>
-              <li>Java</li>
-              <li>C</li>
-            </ul>
-          </article>
-
-          <article className="skill-card">
-            <h3>Data Analytics & BI</h3>
-            <ul>
-              <li>Power BI</li>
-              <li>Superset</li>
-              <li>Pandas</li>
-              <li>NumPy</li>
-            </ul>
-          </article>
-
-          <article className="skill-card">
-            <h3>Big Data & Data Engineering</h3>
-            <ul>
-              <li>Hadoop</li>
-              <li>Spark & PySpark</li>
-              <li>Kafka</li>
-              <li>Cassandra</li>
-              <li>Hive</li>
-              <li>Airflow & Airbyte</li>
-              <li>Delta Lake</li>
-            </ul>
-          </article>
-
-          <article className="skill-card">
-            <h3>Databases</h3>
-            <ul>
-              <li>PostgreSQL</li>
-              <li>MySQL</li>
-              <li>MongoDB</li>
-              <li>ChromaDB</li>
-            </ul>
-          </article>
-
-          <article className="skill-card">
-            <h3>AI & Machine Learning</h3>
-            <ul>
-              <li>Scikit-learn</li>
-              <li>XGBoost</li>
-              <li>Convolutional Neural Networks</li>
-              <li>Retrieval-Augmented Generation (RAG)</li>
-              <li>Large Language Models (LLM)</li>
-            </ul>
-          </article>
-
-          <article className="skill-card">
-            <h3>Cloud & DevOps</h3>
-            <ul>
-              <li>AWS</li>
-              <li>Google Cloud Platform</li>
-              <li>Docker</li>
-              <li>VMware</li>
-            </ul>
-          </article>
-
-          <article className="skill-card">
-            <h3>Backend & APIs</h3>
-            <ul>
-              <li>Spring Boot</li>
-              <li>JEE</li>
-              <li>Flask</li>
-              <li>FastAPI</li>
-              <li>RESTful APIs</li>
-            </ul>
-          </article>
-
-          <article className="skill-card">
-            <h3>Web & Mobile Development</h3>
-            <ul>
-              <li>Angular</li>
-              <li>JavaScript</li>
-              <li>Tailwind CSS</li>
-              <li>Bootstrap</li>
-              <li>Flutter</li>
-              <li>Android Studio</li>
-            </ul>
-          </article>
-
-        </div>
-      </section>
-
-      {/* ================= CERTIFICATIONS SECTION ================= */}
-      <section className="section certifications" id="certifications">
-
-        <p className="section-label">
-          05 — CERTIFICATIONS
-        </p>
-
-        <h2>Certifications & Learning.</h2>
-
-        <p className="section-description">
-          Professional certifications and technical learning achievements
-          in Cloud Computing, Data Analytics and Cybersecurity.
-        </p>
-
-        <div className="certifications-grid">
-
-          <article className="certification-card">
-            <span className="certification-number">01</span>
-            <div>
-              <h3>Oracle Cloud Infrastructure Architect Associate</h3>
-              <p>Oracle</p>
-            </div>
-          </article>
-
-          <article className="certification-card">
-            <span className="certification-number">02</span>
-            <div>
-              <h3>Principles of Cybersecurity</h3>
-              <p>Cisco Networking Academy</p>
-            </div>
-          </article>
-
-          <article className="certification-card">
-            <span className="certification-number">03</span>
-            <div>
-              <h3>AWS Certified Data Engineer – Associate</h3>
-              <p>Amazon Web Services</p>
-            </div>
-          </article>
-
-          <article className="certification-card">
-            <span className="certification-number">04</span>
-            <div>
-              <h3>Data Analytics Essentials</h3>
-              <p>Cisco Networking Academy</p>
-            </div>
-          </article>
-
-          <article className="certification-card">
-            <span className="certification-number">05</span>
-            <div>
-              <h3>AWS Academy Graduate – Cloud Foundations</h3>
-              <p>Amazon Web Services</p>
-            </div>
-          </article>
-
-          <article className="certification-card">
-            <span className="certification-number">06</span>
-            <div>
-              <h3>Oracle Cloud Native Fundamentals</h3>
-              <p>Oracle</p>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      {/* ================= PROJECTS SECTION ================= */}
-      <section className="section" id="projects">
-
-        <p className="section-label">
-          06 — SELECTED WORK
-        </p>
-
-        <h2>Projects I've worked on.</h2>
-
-        <p className="section-description">
-          A selection of academic, personal and engineering projects
-          in Data Engineering, Artificial Intelligence and Distributed Systems.
-        </p>
-
-        <div className="projects-grid">
-
-          {/* Project 1 */}
-          <article className="project-card">
-
-            <span className="project-number">
-              01 / REAL-TIME BIG DATA
-            </span>
-
-            <h3>GM-Soft — Real-Time Fraud Detection</h3>
-
-            <p>
-              Personal project focused on designing a distributed anomaly
-              detection system for real-time transaction streams, combining
-              Big Data technologies and Machine Learning.
-            </p>
-
-            <div className="project-tags">
-              <span>Kafka</span>
-              <span>PySpark</span>
-              <span>XGBoost</span>
-              <span>Cassandra</span>
-            </div>
-
-            <div className="project-footer">
-              <span>Big Data & Machine Learning</span>
-            </div>
-
-          </article>
-
-          {/* Project 2 */}
-          <article className="project-card">
-
-            <span className="project-number">
-              02 / CYBERSECURITY & AI
-            </span>
-
-            <h3>Psyche Sentinel — Insider Threat Detection</h3>
-
-            <p>
-              Innovation project developing an intelligent solution for
-              detecting potential insider threats through behavioral
-              analysis and Machine Learning-based risk identification.
-            </p>
-
-            <div className="project-tags">
-              <span>Python</span>
-              <span>Django</span>
-              <span>Scikit-learn</span>
-              <span>Isolation Forest</span>
-            </div>
-
-            <div className="project-footer">
-              <span>AI & Cybersecurity</span>
-            </div>
-
-          </article>
-
-          {/* Project 3 */}
-          <article className="project-card">
-
-            <span className="project-number">
-              03 / DATA LAKEHOUSE
-            </span>
-
-            <h3>Academic Data Management Platform</h3>
-
-            <p>
-              Academic Big Data project focused on building a batch
-              data platform for ingesting, processing and analyzing
-              multi-source academic data using a Data Lakehouse architecture.
-            </p>
-
-            <div className="project-tags">
-              <span>Python</span>
-              <span>Airbyte</span>
-              <span>Airflow</span>
-              <span>PySpark</span>
-              <span>Delta Lake</span>
-              <span>MinIO</span>
-              <span>PostgreSQL</span>
-              <span>Superset</span>
-              <span>Docker</span>
-            </div>
-
-            <div className="project-footer">
-              <span>Data Engineering · II-BDCC</span>
-            </div>
-
-          </article>
-
-          {/* Project 4 */}
-          <article className="project-card">
-
-            <span className="project-number">
-              04 / DISTRIBUTED SYSTEMS
-            </span>
-
-            <h3>E-Bank — Secure Credit Application Workflow</h3>
-
-            <p>
-              Academic project supervised by Pr. Mohamed Youssfi.
-              Design and development of a secure credit application
-              workflow, allowing customers to submit credit requests
-              through a web application or a Telegram chatbot, with
-              event-driven processing and secure authentication.
-            </p>
-
-            <div className="project-tags">
-              <span>Java</span>
-              <span>Spring Boot</span>
-              <span>Angular</span>
-              <span>Apache Kafka</span>
-              <span>Keycloak</span>
-              <span>Telegram</span>
-              <span>MCP</span>
-              <span>OAuth 2.0</span>
-            </div>
-
-            <div className="project-footer">
-              <span>Academic Project</span>
-            </div>
-
-          </article>
-
-        </div>
-      </section>
-
-      {/* ================= CONTACT SECTION ================= */}
-      <section className="section contact" id="contact">
-
-        <p className="section-label">
-          07 — GET IN TOUCH
-        </p>
-
-        <h2>Let's connect and create something great.</h2>
-
-        <p className="contact-intro">
-          I'm always open to discussing new opportunities,
-          collaborations, internships, or simply having a
-          conversation about Data Engineering and Artificial Intelligence.
-        </p>
-
-        <div className="contact-container">
-
-          {/* Contact Information */}
-          <div className="contact-info">
-
-            <h3>Contact Information</h3>
-
-            <div className="contact-item">
-              <span className="contact-icon">✉</span>
-              <div>
-                <h4>Email</h4>
-                <a href="mailto:biyiwissal@gmail.com">
-                  biyiwissal@gmail.com
-                </a>
-              </div>
-            </div>
-
-            <div className="contact-item">
-              <span className="contact-icon">📞</span>
-              <div>
-                <h4>Phone</h4>
-                <a href="tel:+212615660679">
-                  0615660679
-                </a>
-              </div>
-            </div>
-
-            <div className="contact-item">
-              <span className="contact-icon">⌖</span>
-              <div>
-                <h4>Location</h4>
-                <p>Mohammedia, Morocco</p>
-              </div>
-            </div>
-
-            <div className="contact-social">
-              <h4>Connect with me</h4>
-
-              <div className="contact-social-links">
-                <a
-                  href="https://www.linkedin.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn ↗
-                </a>
-
-                <a
-                  href="https://github.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub ↗
-                </a>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Contact Form */}
-          <div className="contact-form-container">
-
-            <h3>Send me a message</h3>
-
-            <form
-              className="contact-form"
-              onSubmit={(e) => {
-                e.preventDefault()
-
-                const formData = new FormData(e.currentTarget)
-                const name = formData.get('name')
-                const email = formData.get('email')
-                const subject = formData.get('subject')
-                const message = formData.get('message')
-
-                const body = `Name: ${name}\nEmail: ${email}\n\n${message}`
-
-                window.location.href =
-                  `mailto:biyiwissal@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-              }}
-            >
-
-              <div className="form-row">
-
-                <div className="form-group">
-                  <label htmlFor="name">Name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Your name"
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="email">Email</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="your.email@example.com"
-                    required
-                  />
-                </div>
-
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="subject">Subject</label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  placeholder="What's this about?"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="message">Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="5"
-                  placeholder="Tell me about your project or opportunity..."
-                  required
-                ></textarea>
-              </div>
-
-              <button type="submit" className="contact-submit">
-                Send Message ↗
-              </button>
-
-            </form>
-
-            <p className="contact-direct-email">
-              Or email me directly at{' '}
-              <a href="mailto:biyiwissal@gmail.com">
-                biyiwissal@gmail.com
-              </a>
-            </p>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ================= FOOTER ================= */}
-      <footer>
-        © 2026 Wissal Biyi · Designed with passion.
-      </footer>
-
+      <main>
+
+      
+{/* =================================
+    HERO SECTION
+================================= */}
+
+<section className="hero" id="home">
+
+  {/* BACKGROUND IMAGE */}
+  
+
+  <motion.div
+    className="hero-content"
+    initial={{ opacity: 0, y: 30 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.8 }}
+  >
+    <span className="eyebrow">
+      <span className="status-dot" />
+      AVAILABLE FOR PFE · FEBRUARY 2027
+    </span>
+
+    <p className="hello">Hello, I'm</p>
+
+    <h1>
+      Wissal <span>Biyi.</span>
+    </h1>
+
+    <h2>
+      Big Data & Cloud Computing Engineering Student
+    </h2>
+
+    <p className="hero-description">
+      Explore my professional journey, technical skills,
+      academic projects and career goals.
+    </p>
+
+    <div className="hero-buttons">
+      <a href="#explore" className="primary-button">
+        Explore my Hyperdoc <ArrowUpRight size={18} />
+      </a>
+
+      <a href="#contact" className="secondary-button">
+        Contact me
+      </a>
     </div>
-  )
+
+    <div className="hero-socials">
+     
+<a
+  href="https://www.linkedin.com/in/wissal-biyi-948372336/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="LinkedIn"
+  className="social-text"
+>
+  in
+</a>
+
+
+      <a
+        href="https://github.com/wissalBiyi"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="GitHub"
+        className="social-text"
+      >
+        GH
+      </a>
+
+      <a href="mailto:biyiwissal@gmail.com" aria-label="Email">
+        <Mail />
+      </a>
+    </div>
+  </motion.div>
+
+  {/* PORTRAIT PHOTO */}
+  <motion.div
+    className="hero-visual"
+    initial={{ opacity: 0, scale: 0.9 }}
+    animate={{ opacity: 1, scale: 1 }}
+    transition={{ duration: 0.8 }}
+  >
+    <div className="visual-circle">
+      <img
+        src="/portrait-wissal.png"
+        alt="Wissal Biyi"
+        className="portrait-image"
+      />
+    </div>
+
+    <div className="floating-card card-one">
+      <Code2 size={18} /> Data Engineering
+    </div>
+
+    <div className="floating-card card-two">
+      <Award size={18} /> Artificial Intelligence
+    </div>
+
+    <div className="visual-decoration decoration-one" />
+    <div className="visual-decoration decoration-two" />
+  </motion.div>
+
+</section>
+
+        {/* =================================
+            HYPERDOC EXPLORATION
+        ================================= */}
+
+        <section className="explore-section" id="explore">
+
+          <div className="section-heading">
+
+            <span className="section-label">
+              EXPLORE MY WORLD
+            </span>
+
+            <h2>
+              Discover my <span>Hyperdoc.</span>
+            </h2>
+
+            <p>
+              Everything you need to know about my academic and
+              professional journey, in one place.
+            </p>
+
+          </div>
+
+          <div className="cards-grid">
+
+            {sections.map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <motion.a
+                  href={item.link}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noreferrer" : undefined}
+                  className="hyper-card"
+                  key={item.number}
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.45,
+                    delay: index * 0.07,
+                  }}
+                >
+
+                  <div className="card-top">
+
+                    <div className="card-icon">
+                      <Icon size={23} />
+                    </div>
+
+                    <span className="card-number">
+                      {item.number}
+                    </span>
+
+                  </div>
+
+                  <h3>{item.title}</h3>
+
+                  <p>{item.description}</p>
+
+                  <div className="card-arrow">
+                    Explore <ArrowUpRight size={17} />
+                  </div>
+
+                </motion.a>
+              );
+            })}
+
+          </div>
+
+        </section>
+
+        {/* =================================
+            MY JOB APPLICATION
+        ================================= */}
+
+        <section className="explore-section" id="job-application">
+
+          <div className="section-heading">
+
+            <span className="section-label">
+              MY CAREER APPLICATION
+            </span>
+
+            <h2>
+              My Job <span>Application.</span>
+            </h2>
+
+            <p>
+              Discover my professional application documents,
+              prepared for the MAROCLEAR opportunity.
+            </p>
+
+          </div>
+
+          <div className="cards-grid">
+
+            {/* GENERAL RESUME */}
+
+            <motion.a
+              href="/General_Resume_WissalBiyi.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="hyper-card"
+              whileHover={{ y: -6 }}
+            >
+
+              <div className="card-top">
+                <div className="card-icon">
+                  <FileText size={23} />
+                </div>
+
+                <span className="card-number">01</span>
+              </div>
+
+              <h3>General Resume</h3>
+
+              <p>
+                My complete academic and professional profile,
+                including my education, experience and skills.
+              </p>
+
+              <div className="card-arrow">
+                View Resume <ArrowUpRight size={17} />
+              </div>
+
+            </motion.a>
+
+            {/* ATS RESUME */}
+
+            <motion.a
+              href="/Wissal_Biyi_CV_Data_Engineering_AI_MAROCLEAR_2027.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="hyper-card"
+              whileHover={{ y: -6 }}
+            >
+
+              <div className="card-top">
+                <div className="card-icon">
+                  <FileText size={23} />
+                </div>
+
+                <span className="card-number">02</span>
+              </div>
+
+              <h3>Customized ATS-Friendly Resume</h3>
+
+              <p>
+                A targeted resume tailored to the MAROCLEAR
+                job announcement and its required skills.
+              </p>
+
+              <div className="card-arrow">
+                View ATS Resume <ArrowUpRight size={17} />
+              </div>
+
+            </motion.a>
+
+            {/* COVER LETTER */}
+
+            <motion.a
+              href="/Wissal_Biyi_Cover_Letter_MAROCLEAR_2027.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="hyper-card"
+              whileHover={{ y: -6 }}
+            >
+
+              <div className="card-top">
+                <div className="card-icon">
+                  <Mail size={23} />
+                </div>
+
+                <span className="card-number">03</span>
+              </div>
+
+              <h3>Customized Cover Letter</h3>
+
+              <p>
+                A personalized cover letter explaining my
+                motivation and suitability for MAROCLEAR.
+              </p>
+
+              <div className="card-arrow">
+                View Cover Letter <ArrowUpRight size={17} />
+              </div>
+
+            </motion.a>
+
+          </div>
+
+        </section>
+
+        {/* =================================
+            ABOUT
+        ================================= */}
+
+       <section className="about-section" id="about">
+
+  <div className="about-content">
+
+    <span className="section-label">
+      GET TO KNOW ME
+    </span>
+
+    <h2>
+      Curious mind. <span>Data-driven vision.</span>
+    </h2>
+
+    <p className="about-intro">
+      I'm Wissal Biyi, a third-year engineering student at
+      ENSET Mohammedia, specializing in Big Data and Cloud Computing.
+      Passionate about technology and innovation, I enjoy exploring
+      how data, artificial intelligence and cloud technologies can
+      be combined to solve real-world challenges.
+    </p>
+
+    <p className="about-description">
+      Through academic projects and professional experiences, I've
+      had the opportunity to work on data engineering solutions,
+      intelligent applications and AI-powered systems. I am
+      particularly interested in building scalable, intelligent
+      solutions that transform complex data into meaningful insights.
+    </p>
+
+    <p className="about-description">
+      Beyond technology, I value teamwork, creativity and continuous
+      learning. I enjoy taking on new challenges, sharing ideas and
+      contributing to projects that create a positive impact.
+    </p>
+
+    <div className="about-interests">
+      <span>Data Engineering</span>
+      <span>Artificial Intelligence</span>
+      <span>Cloud Computing</span>
+      <span>Innovation</span>
+    </div>
+
+  </div>
+
+</section>
+
+        {/* =================================
+            ACADEMIC JOURNEY
+        ================================= */}
+
+      
+<section className="journey-section" id="journey">
+
+  <div className="journey-header">
+    <span className="section-label">
+      MY ACADEMIC JOURNEY
+    </span>
+
+    <h2>
+      From foundations to <span>engineering.</span>
+    </h2>
+
+    <p className="journey-intro">
+      Every step has shaped my curiosity, strengthened my
+      knowledge and brought me closer to my ambitions in
+      technology and innovation.
+    </p>
+  </div>
+
+  <div className="journey-timeline">
+
+    {/* ENGINEERING DEGREE */}
+    <div className="journey-item">
+      <div className="journey-marker">03</div>
+
+      <div className="journey-card">
+        <span className="journey-date">2024 — 2027</span>
+        <span className="journey-status">CURRENTLY PURSUING</span>
+
+        <h3>
+          Engineering Degree in Big Data & Cloud Computing
+        </h3>
+
+        <h4>ENSET Mohammedia · Morocco</h4>
+
+        <p>
+          Currently pursuing an engineering degree specializing
+          in Big Data and Cloud Computing, with a focus on data
+          engineering, distributed systems, cloud technologies
+          and artificial intelligence.
+        </p>
+
+        <div className="journey-tags">
+          <span>Data Engineering</span>
+          <span>Artificial Intelligence</span>
+          <span>Cloud Computing</span>
+        </div>
+      </div>
+    </div>
+
+    {/* PREPARATORY CLASSES */}
+    <div className="journey-item">
+      <div className="journey-marker">02</div>
+
+      <div className="journey-card">
+        <span className="journey-date">2021 — 2024</span>
+
+        <h3>
+          Preparatory Classes — Mathematics & Physics
+        </h3>
+
+        <h4>CPGE Ibn Ghazi-Meknassi · Meknes</h4>
+
+        <p>
+          Completed intensive preparatory studies in mathematics
+          and physics, developing strong analytical thinking,
+          problem-solving abilities and a solid scientific foundation.
+        </p>
+
+        <div className="journey-tags">
+          <span>Mathematics</span>
+          <span>Physics</span>
+          <span>Analytical Thinking</span>
+        </div>
+      </div>
+    </div>
+
+    {/* BACCALAUREATE */}
+    <div className="journey-item">
+      <div className="journey-marker">01</div>
+
+      <div className="journey-card">
+        <span className="journey-date">2021</span>
+
+        <h3>
+          Baccalaureate — Mathematical Sciences A
+        </h3>
+
+        <h4>Lycée Maarakat Boudnib · Boudnib, Morocco</h4>
+
+        <p>
+          Obtained my Baccalaureate in Mathematical Sciences A,
+          building the academic foundations that motivated me
+          to pursue scientific and engineering studies.
+        </p>
+
+        <div className="journey-tags">
+          <span>Mathematics</span>
+          <span>Scientific Studies</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+        {/* =================================
+            PROJECTS
+        ================================= */}
+
+      <section className="projects-section" id="projects">
+
+  <div className="projects-header">
+    <span className="section-label">
+      WHAT I HAVE BUILT
+    </span>
+
+    <h2>
+      Turning ideas into <span>real-world solutions.</span>
+    </h2>
+
+    <p className="projects-intro">
+      From intelligent AI applications to distributed data platforms,
+      explore the projects through which I apply technology to solve
+      real-world problems.
+    </p>
+  </div>
+
+  <div className="projects-grid">
+
+    {/* MRE AI */}
+    <article className="project-card">
+      <div className="project-top">
+        <span className="project-category">AI · RAG · INTERNSHIP</span>
+        <span className="project-number">01</span>
+      </div>
+
+      <div className="project-icon">✦</div>
+
+      <h3>MRE AI</h3>
+
+      <p>
+        An intelligent conversational assistant designed to help
+        Moroccans Residing Abroad access real estate and tax-related
+        information through document-based retrieval and semantic search.
+      </p>
+
+      <div className="project-tags">
+        <span>Python</span>
+        <span>FastAPI</span>
+        <span>LangChain</span>
+        <span>ChromaDB</span>
+        <span>bge-m3</span>
+        <span>OpenRouter</span>
+      </div>
+
+      <div className="project-context">
+        AI & Data Engineering Internship · Global Sanad Solution
+      </div>
+    </article>
+
+    {/* AGRIBOT */}
+    <article className="project-card">
+      <div className="project-top">
+        <span className="project-category">AI · MACHINE LEARNING</span>
+        <span className="project-number">02</span>
+      </div>
+
+      <div className="project-icon">🌱</div>
+
+      <h3>AgriBot & Irrigation Management</h3>
+
+      <p>
+        An agricultural solution combining CNN-based apple disease
+        detection with a web application for irrigation management,
+        supporting smarter agricultural monitoring.
+      </p>
+
+      <div className="project-tags">
+        <span>Python</span>
+        <span>CNN</span>
+        <span>Deep Learning</span>
+        <span>Flask</span>
+        <span>Image Classification</span>
+      </div>
+
+      <div className="project-context">
+        IT & AI Internship · ORMVA Tafilalet
+      </div>
+    </article>
+
+    {/* DATA LAKEHOUSE */}
+    <article className="project-card">
+      <div className="project-top">
+        <span className="project-category">BIG DATA · DATA ENGINEERING</span>
+        <span className="project-number">03</span>
+      </div>
+
+      <div className="project-icon">▤</div>
+
+      <h3>Academic Data Lakehouse</h3>
+
+      <p>
+        A multi-source data platform designed to ingest, process,
+        store and analyze academic data using a modern Data Lakehouse
+        architecture and distributed processing technologies.
+      </p>
+
+      <div className="project-tags">
+        <span>Python</span>
+        <span>Airbyte</span>
+        <span>Airflow</span>
+        <span>PySpark</span>
+        <span>Delta Lake</span>
+        <span>MinIO</span>
+        <span>PostgreSQL</span>
+        <span>Superset</span>
+        <span>Docker</span>
+      </div>
+
+      <div className="project-context">
+        Academic Project · II-BDCC
+      </div>
+    </article>
+
+    {/* FRAUD DETECTION */}
+    <article className="project-card">
+      <div className="project-top">
+        <span className="project-category">STREAM PROCESSING · ML</span>
+        <span className="project-number">04</span>
+      </div>
+
+      <div className="project-icon">⌁</div>
+
+      <h3>Real-Time Fraud Detection</h3>
+
+      <p>
+        A distributed fraud detection system designed to analyze
+        transaction streams in real time and identify suspicious
+        patterns by combining Big Data processing and Machine Learning.
+      </p>
+
+      <div className="project-tags">
+        <span>Kafka</span>
+        <span>PySpark</span>
+        <span>XGBoost</span>
+        <span>Cassandra</span>
+      </div>
+
+      <div className="project-context">
+        Personal Project · GM-Soft
+      </div>
+    </article>
+
+    {/* PSYCHE SENTINEL */}
+    <article className="project-card">
+      <div className="project-top">
+        <span className="project-category">CYBERSECURITY · AI</span>
+        <span className="project-number">05</span>
+      </div>
+
+      <div className="project-icon">◈</div>
+
+      <h3>Psyche Sentinel</h3>
+
+      <p>
+        An insider threat detection solution that uses behavioral
+        analysis and Machine Learning to identify suspicious user
+        activities and assess potential security risks.
+      </p>
+
+      <div className="project-tags">
+        <span>Python</span>
+        <span>Django</span>
+        <span>Scikit-learn</span>
+        <span>Isolation Forest</span>
+      </div>
+
+      <div className="project-context">
+        Innovation Project
+      </div>
+    </article>
+
+  </div>
+
+  <div className="projects-footer">
+    <p>
+      Want to discover more about my work and technical journey?
+    </p>
+
+    <a
+      href="https://wissalbiyi.github.io/"
+      target="_blank"
+      rel="noreferrer"
+    >
+      Explore my digital portfolio
+      <ArrowUpRight size={17} />
+    </a>
+  </div>
+
+</section>
+
+        {/* =================================
+            CERTIFICATIONS
+        ================================= */}
+
+       
+
+<section className="certifications-section" id="certifications">
+
+  <div className="certifications-header">
+    <span className="section-label">
+      MY ACHIEVEMENTS
+    </span>
+
+    <h2>
+      Knowledge backed by <span>certifications.</span>
+    </h2>
+
+    <p>
+      A continuous learning journey through cloud computing,
+      data engineering, data analytics and cybersecurity.
+      Each certification represents another step in my
+      technical and professional development.
+    </p>
+  </div>
+
+  <div className="certifications-grid">
+
+    {/* 01 - AWS DATA ENGINEER */}
+    <article className="certification-card">
+      <div className="certification-top">
+        <span className="certification-number">01</span>
+        <span className="certification-type">DATA ENGINEERING</span>
+      </div>
+
+      <div className="certification-logo aws-logo">
+        AWS
+      </div>
+
+      <h3>
+        AWS Certified Data Engineer – Associate
+      </h3>
+
+      <p className="certification-provider">
+        Amazon Web Services
+      </p>
+
+      <p className="certification-description">
+        Professional certification focused on designing,
+        building and managing data solutions on AWS.
+      </p>
+
+      <div className="certification-footer">
+        <span>Professional Certification</span>
+        <span className="certification-check">✓</span>
+      </div>
+    </article>
+
+    {/* 02 - CISCO DATA ANALYTICS */}
+    <article className="certification-card">
+      <div className="certification-top">
+        <span className="certification-number">02</span>
+        <span className="certification-type">DATA ANALYTICS</span>
+      </div>
+
+      <div className="certification-logo cisco-logo">
+        CISCO
+      </div>
+
+      <h3>
+        Data Analytics Essentials
+      </h3>
+
+      <p className="certification-provider">
+        Cisco Networking Academy
+      </p>
+
+      <p className="certification-description">
+        Training covering essential data analytics concepts,
+        data exploration and analytical techniques.
+      </p>
+
+      <div className="certification-footer">
+        <span>Technical Training</span>
+        <span className="certification-check">✓</span>
+      </div>
+    </article>
+
+    {/* 03 - AWS CLOUD FOUNDATIONS */}
+    <article className="certification-card">
+      <div className="certification-top">
+        <span className="certification-number">03</span>
+        <span className="certification-type">CLOUD COMPUTING</span>
+      </div>
+
+      <div className="certification-logo aws-logo">
+        AWS
+      </div>
+
+      <h3>
+        AWS Academy Graduate – Cloud Foundations
+      </h3>
+
+      <p className="certification-provider">
+        Amazon Web Services
+      </p>
+
+      <p className="certification-description">
+        Foundational knowledge of cloud computing concepts,
+        AWS core services, infrastructure and cloud security.
+      </p>
+
+      <div className="certification-footer">
+        <span>Academy Graduate</span>
+        <span className="certification-check">✓</span>
+      </div>
+    </article>
+
+    {/* 04 - ORACLE CLOUD NATIVE */}
+    <article className="certification-card">
+      <div className="certification-top">
+        <span className="certification-number">04</span>
+        <span className="certification-type">CLOUD NATIVE</span>
+      </div>
+
+      <div className="certification-logo oracle-logo">
+        ORACLE
+      </div>
+
+      <h3>
+        Oracle Cloud Native Fundamentals
+      </h3>
+
+      <p className="certification-provider">
+        Oracle
+      </p>
+
+      <p className="certification-description">
+        Introduction to cloud-native principles and technologies
+        within the Oracle Cloud ecosystem.
+      </p>
+
+      <div className="certification-footer">
+        <span>Professional Learning</span>
+        <span className="certification-check">✓</span>
+      </div>
+    </article>
+
+    {/* 05 - ORACLE ARCHITECT */}
+    <article className="certification-card">
+      <div className="certification-top">
+        <span className="certification-number">05</span>
+        <span className="certification-type">CLOUD ARCHITECTURE</span>
+      </div>
+
+      <div className="certification-logo oracle-logo">
+        ORACLE
+      </div>
+
+      <h3>
+        Oracle Cloud Infrastructure 2026 Certified Architect Associate
+      </h3>
+
+      <p className="certification-provider">
+        Oracle
+      </p>
+
+      <p className="certification-description">
+        Certification covering cloud infrastructure architecture
+        and the design of solutions using Oracle Cloud Infrastructure.
+      </p>
+
+      <div className="certification-footer">
+        <span>Architect Associate</span>
+        <span className="certification-check">✓</span>
+      </div>
+    </article>
+
+    {/* 06 - CISCO CYBERSECURITY */}
+    <article className="certification-card">
+      <div className="certification-top">
+        <span className="certification-number">06</span>
+        <span className="certification-type">CYBERSECURITY</span>
+      </div>
+
+      <div className="certification-logo cisco-logo">
+        CISCO
+      </div>
+
+      <h3>
+        Principles of Cybersecurity
+      </h3>
+
+      <p className="certification-provider">
+        Cisco Networking Academy
+      </p>
+
+      <p className="certification-description">
+        Foundational knowledge of cybersecurity principles,
+        digital threats, security risks and protection practices.
+      </p>
+
+      <div className="certification-footer">
+        <span>Technical Training</span>
+        <span className="certification-check">✓</span>
+      </div>
+    </article>
+
+  </div>
+
+</section>
+
+
+
+    
+{/* =================================
+    VIDEOS
+================================= */}
+
+<section className="videos-section" id="videos">
+
+  <div className="videos-header">
+    <span className="section-label">
+      MEET ME THROUGH VIDEO
+    </span>
+
+    <h2>
+      My <span>Video Presentations.</span>
+    </h2>
+
+    <p className="videos-intro">
+      Discover my profile, my projects and my professional goals.
+    </p>
+  </div>
+
+  <div className="videos-grid">
+
+    {videos.map((video) => (
+      <motion.article
+        className="video-card"
+        key={video.number}
+        initial={{ opacity: 0, y: 25 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
+
+        <div className="video-header">
+          <span className="video-number">{video.number}</span>
+          <span className="video-category">{video.category}</span>
+        </div>
+
+       
+<div className="video-player">
+  {video.src ? (
+    <video controls preload="metadata" playsInline>
+      <source src={video.src} type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+  ) : (
+    <div className="video-coming-soon">
+      <Video size={38} />
+      <span>Presentation coming soon</span>
+    </div>
+  )}
+</div>
+
+
+        <div className="video-info">
+          <h3>{video.title}</h3>
+          <p>{video.description}</p>
+        </div>
+
+      </motion.article>
+    ))}
+
+  </div>
+
+</section>
+
+
+        {/* =================================
+            CONTACT
+        ================================= */}
+
+       
+<footer className="footer-section" id="contact">
+
+  <div className="footer-content">
+
+    <span className="section-label">
+      LET'S CONNECT
+    </span>
+
+    <h2>
+      Let's build something
+      <span> meaningful together.</span>
+    </h2>
+
+    <p className="footer-description">
+      I'm currently looking for a PFE internship starting in February 2027.
+      If you have an opportunity, a project idea, or simply want to connect,
+      I'd be happy to hear from you.
+    </p>
+
+    <a
+      href="mailto:biyiwissal@gmail.com"
+      className="primary-button footer-button"
+    >
+      Get in touch <Mail size={18} />
+    </a>
+
+    <div className="footer-socials">
+
+      <a
+        href="https://www.linkedin.com/in/wissal-biyi-948372336/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LinkedIn <ArrowUpRight size={15} />
+      </a>
+
+      <a
+        href="https://github.com/wissalBiyi"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub <ArrowUpRight size={15} />
+      </a>
+
+      <a
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=biyiwissal@gmail.com"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Email <ArrowUpRight size={15} />
+</a>
+
+<a href="tel:+212615660679">
+  <Phone size={15} />
+  +212 615-660679
+  <ArrowUpRight size={15} />
+</a>
+    </div>
+
+  </div>
+
+  <div className="footer-bottom">
+
+    <span>© {new Date().getFullYear()} Wissal Biyi. All rights reserved.</span>
+
+    <span>Designed & built with passion in Morocco.</span>
+
+    <a href="#home" className="back-to-top">
+      Back to top ↑
+    </a>
+
+  </div>
+
+</footer>
+
+
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
